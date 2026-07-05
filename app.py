@@ -1,0 +1,84 @@
+# validar_codigo(codigo): No vacío, no espacios, no existente previamente. Retorna True/False.
+# • validar_nombre(nombre): No vacío, no espacios. Retorna True/False.
+# • validar_categoria(categoria): No vacío, no espacios. Retorna True/False.
+# • validar_precio(precio): Entero mayor que cero. Retorna True/False.
+# • validar_disponible(opcion): Valida 's' o 'n' y convierte internamente a True/False. Retorna
+# True/False.
+# • validar_stock(stock): Entero mayor o igual a cero. Retorna True/False.
+# • validar_vendidos(vendidos): Entero mayor o igual a cero. Retorna True/False.
+# Función de Transacción:
+
+productos_list = []
+inventario_list = []
+
+
+def validar_codigo(codigo):
+    if codigo in productos_list and inventario_list:
+        print("-ERROR codigo ya se encuentra registrado")
+        return False
+
+    if len(codigo.strip()) == 0:
+        print("-ERROR ingrese datos para continuar-")
+        return False
+
+    return True
+
+
+def agregar_producto():
+    codigo = str(input("Ingrese codigo de producto: ")).strip().upper()
+    while not validar_codigo(codigo):
+        codigo = str(input("Ingrese codigo de producto: ")).strip().upper()
+    nombre = str(input("Ingrese Nombre del producto: ")).strip().upper()
+    while not validar_texto(nombre):
+        nombre = str(input("Ingrese Nombre del producto: ")).strip().upper()
+    categoria = str(input("Ingrese [Categoria] del producto: ")).strip().upper()
+    while not validar_texto(categoria):
+        categoria = str(input("Ingrese [Categoria] del producto: ")).strip().upper()
+    while True:
+        try:
+            precio = int(input("Ingrese $Precio del producto: "))
+            while not validar_precio(precio):
+                precio = int(input("Ingrese $Precio del producto: "))
+            break
+        except:
+            print("-ERROR Precio debe ser un numero-")
+    disponible = str(input("""
+¿Producto esta disponible?
+        Si/No: """)).strip().upper()
+    while not validar_disponible(disponible):
+        disponible = str(input("""
+¿Producto esta disponible?
+        Si/No: """)).strip().upper()
+    esta_disponible = True if disponible == "SI" else False
+    while True:
+        try:
+            stock = int(input("Ingrese [STOCK] de producto: "))
+            while not validar_inventario(stock):
+                stock = int(input("Ingrese [STOCK] de producto: "))
+            break
+        except:
+            print("-ERROR stock debe ser un numero-")
+    while True:
+        try:
+            vendidos = int(input("Ingrese cantidad vendida: "))
+            while not validar_inventario(vendidos):
+                vendidos = int(input("Ingrese cantidad vendida: "))
+            break
+        except:
+            print("-ERROR Cantidad debe ser un numero-")
+    producto = {
+        "codigo": codigo,
+        "nombre": nombre,
+        "categoria": categoria,
+        "precio": precio,
+        "disponible": esta_disponible,
+    }
+    inventario = {
+        "codigo": codigo,
+        "stock": stock,
+        "vendidos": vendidos,
+    }
+
+    productos_list.append(producto)
+    inventario_list.append(inventario)
+    print("...Producto agregado con exito a la lista...")

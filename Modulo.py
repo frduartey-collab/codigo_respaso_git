@@ -60,6 +60,40 @@ def validar_codigo(codigo):
     return True
 
 
+def imprimir_producto(producto):
+    dispo = "Disponible" if producto["esta_disponible"] == True else "No-Disponible"
+    print(f"""
+=========Producto========
+Nombre: {producto["nombre"]}
+Categoria: {producto["categoria"]}
+Precio: ${producto["precio"]}
+Disponible: {dispo}
+=========================""")
+
+
+def imprimir_inventario(producto):
+    print(
+        f"Codigo: {producto["codigo"]} [Stock:{producto["stock"]} / Vendidos:{producto["vendidos"]}]"
+    )
+
+
+def stock_por_categoria():
+    if (len(productos_list)) == 0:
+        print("-No hay registro de datos hasta el momento-")
+    else:
+        print("---Stock por categoria---")
+        categoria = str(input("Ingrese [Categoria] del producto: ")).strip().upper()
+        while not validar_texto(categoria):
+            categoria = str(input("Ingrese [Categoria] del producto: ")).strip().upper()
+        bandera_stock = False
+        for producto in productos_list:
+            if producto["categoria"] == categoria:
+                bandera_stock = True
+                imprimir_inventario(producto)
+        if bandera_stock == False:
+            print(f"-No hay registro de categoria: {categoria}-")
+
+
 def agregar_producto():
     codigo = str(input("Ingrese codigo de producto: ")).strip().upper()
     while not validar_codigo(codigo):
@@ -108,13 +142,9 @@ def agregar_producto():
         "categoria": categoria,
         "precio": precio,
         "disponible": esta_disponible,
-    }
-    inventario = {
-        "codigo": codigo,
         "stock": stock,
         "vendidos": vendidos,
     }
 
     productos_list.append(producto)
-    inventario_list.append(inventario)
     print("...Producto agregado con exito a la lista...")

@@ -49,9 +49,10 @@ def validar_texto(texto):
 
 
 def validar_codigo(codigo):
-    if codigo in productos_list and inventario_list:
-        print("-ERROR codigo ya se encuentra registrado")
-        return False
+    for producto in productos_list:
+        if producto["codigo"] == codigo:
+            print("-ERROR codigo ya se encuentra registrado")
+            return False
 
     if len(codigo.strip()) == 0:
         print("-ERROR ingrese datos para continuar-")
@@ -204,3 +205,56 @@ def agregar_producto():
 
     productos_list.append(producto)
     print("...Producto agregado con exito a la lista...")
+
+
+def eliminar_producto():
+    if (len(productos_list)) == 0:
+        print("-No hay registro de datos hasta el momento-")
+    else:
+        print("---Eliminar producto de lista---")
+        codigo = str(input("Ingrese codigo de producto a eliminar: ")).strip().upper()
+        while not validar_codigo(codigo):
+            codigo = (
+                str(input("Ingrese codigo de producto a eliminar: ")).strip().upper()
+            )
+        bandera_eliminar = False
+        for producto in productos_list:
+            if producto["codigo"] == codigo:
+                bandera_eliminar = True
+                productos_list.remove(producto)
+                print(f"¡¡...Producto: {codigo} eliminado con exito...!!")
+        if bandera_eliminar == False:
+            print(f"-No hay registro de codigo: {codigo}-")
+
+
+def mostrar_productos():
+    if (len(productos_list)) == 0:
+        print("-No hay registro de datos hasta el momento-")
+    else:
+        print("---Productos en lista---")
+        for producto in productos_list:
+            imprimir_producto(producto)
+
+
+def data_test():
+    producto1 = {
+        "codigo": "PD00",
+        "nombre": "MOUSE",
+        "categoria": "PERIFERICO",
+        "precio": 9999,
+        "disponible": True,
+        "stock": 19,
+        "vendidos": 23,
+    }
+
+    producto2 = {
+        "codigo": "PD01",
+        "nombre": "PELUCHE",
+        "categoria": "JUGUETE",
+        "precio": 2212,
+        "disponible": False,
+        "stock": 192,
+        "vendidos": 233,
+    }
+    productos_list.append(producto1)
+    productos_list.append(producto2)

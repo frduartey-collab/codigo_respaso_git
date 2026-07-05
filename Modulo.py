@@ -61,7 +61,7 @@ def validar_codigo(codigo):
 
 
 def imprimir_producto(producto):
-    dispo = "Disponible" if producto["esta_disponible"] == True else "No-Disponible"
+    dispo = "Disponible" if producto["disponible"] == True else "No-Disponible"
     print(f"""
 =========Producto========
 Nombre: {producto["nombre"]}
@@ -81,7 +81,7 @@ def stock_por_categoria():
     if (len(productos_list)) == 0:
         print("-No hay registro de datos hasta el momento-")
     else:
-        print("---Stock por categoria---")
+        print("\n---Stock por categoria---")
         categoria = str(input("Ingrese [Categoria] del producto: ")).strip().upper()
         while not validar_texto(categoria):
             categoria = str(input("Ingrese [Categoria] del producto: ")).strip().upper()
@@ -94,7 +94,63 @@ def stock_por_categoria():
             print(f"-No hay registro de categoria: {categoria}-")
 
 
+def buscar_por_precio():
+    if (len(productos_list)) == 0:
+        print("-No hay registro de datos hasta el momento-")
+    else:
+        print("\n---Buscar por rango de precios---")
+        while True:
+            try:
+                min = int(input("Ingrese Rango minimo de busqueda: "))
+                while not validar_precio(min):
+                    min = int(input("Ingrese Rango minimo de busqueda: "))
+                break
+            except:
+                print("-ERROR minimo debe ser un Numero-")
+        while True:
+            try:
+                max = int(input("Ingrese rango maximo de busqueda: "))
+                while not validar_precio(max):
+                    max = int(input("Ingrese rango maximo de busqueda: "))
+                break
+            except:
+                print("-ERROR maximo debe ser un Numero-")
+        bandera_rango_precios = False
+        for producto in productos_list:
+            if min <= producto["precio"] <= max:
+                bandera_rango_precios == True
+                imprimir_producto(producto)
+        if bandera_rango_precios == False:
+            print("-No hay registro de producto en rango de precios-")
+
+
+def actualizar_precio():
+    if (len(productos_list)) == 0:
+        print("-No hay registro de datos hasta el momento-")
+    else:
+        print("\n---Actualizar precio de producto---")
+        codigo = str(input("Ingrese codigo de producto: ")).strip().upper()
+        while not validar_codigo(codigo):
+            codigo = str(input("Ingrese codigo de producto: ")).strip().upper()
+        bandera_actualizar_precio = False
+        for producto in productos_list:
+            if producto["codigo"] == codigo:
+                bandera_actualizar_precio = True
+                while True:
+                    try:
+                        precio = int(input("Ingrese nuevo $Precio del producto: "))
+                        while not validar_precio(precio):
+                            precio = int(input("Ingrese nuevo $Precio del producto: "))
+                        break
+                    except:
+                        print("-ERROR Precio debe ser un numero-")
+                producto["precio"] = precio
+        if bandera_actualizar_precio == False:
+            print(f"-No hay registro de codigo: {codigo}-")
+
+
 def agregar_producto():
+    print("\n---Agregar producto---")
     codigo = str(input("Ingrese codigo de producto: ")).strip().upper()
     while not validar_codigo(codigo):
         codigo = str(input("Ingrese codigo de producto: ")).strip().upper()
